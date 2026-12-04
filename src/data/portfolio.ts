@@ -83,9 +83,9 @@ export const HERO_ROLES = [
 export const ABOUT_CONTENT = {
   greeting: 'Frame by frame, I build software that feels calm in the hand and solid under the hood.',
   narrative:
-    "I'm a Computer Science and Design undergraduate with hands-on experience building full-stack web and mobile applications, REST APIs, database integrations, and cloud deployments. My craft sits where software engineering, human-centered design, and applied AI intersect.",
+    "I'm a Computer Science and Design undergraduate seeking an entry-level Software Engineer role where I can turn full-stack engineering, database management, and problem-solving into scalable, efficient, and user-centric software.",
   objectiveVerbatim:
-    'Computer Science and Design undergraduate with hands-on experience building full-stack web and mobile applications, REST APIs, database integrations and cloud deployments. Interested in software engineering, human-centered design and applied AI.',
+    'Motivated Computer Science and Design undergraduate seeking an entry-level Software Engineer position to apply technical skills in programming, full-stack development, database management, and problem-solving. Eager to contribute to scalable, efficient, and user-centric software solutions.',
   portraitPath: '/photo.jpg',
   castSheet: [
     { role: 'INSTITUTION', value: 'Kongu Engineering College' },

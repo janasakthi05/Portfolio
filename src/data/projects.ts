@@ -36,8 +36,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Built and deployed a website with a diagnostic test catalog, enquiry forms and an admin dashboard using Next.js, Prisma, Neon PostgreSQL and Vercel.',
     liveUrl: 'https://www.saraswathylab.com/',
-    // TODO: Add GitHub repository URL when available
-    githubUrl: '',
+    githubUrl: 'https://github.com/janasakthi05/saraswathy-lab',
     posterTheme: 'teal-diagnostic',
   },
   {
@@ -49,8 +48,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Implemented student leave requests, warden approvals and QR-based security verification with role-based access, analytics and Twilio integration.',
     liveUrl: 'https://hostel-leave-system.vercel.app/',
-    // TODO: Add GitHub repository URL when available
-    githubUrl: '',
+    githubUrl: 'https://github.com/janasakthi05/hostel-leave-system',
     posterTheme: 'crimson-gate',
   },
   {
@@ -62,8 +60,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Developed a real-time mobile mentorship platform using React Native and Firebase, with anonymous student identities, role-based access and live messaging.',
     liveUrl: 'https://superpaac.vercel.app/login',
-    // TODO: Add GitHub repository URL when available
-    githubUrl: '',
+    githubUrl: 'https://github.com/janasakthi05/superpaac',
     posterTheme: 'signal-pulse',
   },
 ];
