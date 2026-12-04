@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#050507"/>
+  <rect x="4" y="10" width="56" height="44" rx="4" stroke="#F5B041" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M4 17H60M4 47H60" stroke="#F5B041" stroke-opacity="0.28" stroke-width="1"/>
+  <circle cx="32" cy="32" r="14" fill="url(#projector)"/>
+  <text x="32" y="38" text-anchor="middle" fill="#F2EEE6" font-family="Georgia, serif" font-size="22" font-weight="600" letter-spacing="1">JP</text>
+  <defs>
+    <radialGradient id="projector" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 32) rotate(90) scale(16)">
+      <stop stop-color="#F5B041" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#050507" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
