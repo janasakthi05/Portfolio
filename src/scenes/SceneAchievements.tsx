@@ -35,7 +35,7 @@ export const SceneAchievements: React.FC = () => {
           {ACHIEVEMENTS.map((item, idx) => (
             <article
               key={item.id}
-              className="scene-reveal group relative flex flex-col justify-between rounded-lg border border-bone/12 bg-charcoal/70 p-6 transition hover:border-amber-projector/45 sm:p-8"
+              className="scene-reveal group relative flex flex-col justify-between rounded-lg border border-bone/12 bg-charcoal/70 p-6 transition-colors duration-200 hover:border-amber-projector/45 sm:p-8"
             >
               <div>
                 <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.24em]">

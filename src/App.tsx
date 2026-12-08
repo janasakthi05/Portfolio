@@ -157,19 +157,28 @@ export function App() {
     if (reducedMotion) return;
 
     const ctx = gsap.context(() => {
+      const revealScene = (
+        selector: string,
+        fromVars: gsap.TweenVars,
+        triggerSelector: string
+      ) => {
+        gsap.from(selector, {
+          ...fromVars,
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: triggerSelector,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      };
+
       // Scene 2: Fade-through-black & reveal
-      gsap.from('#scene-protagonist .scene-reveal', {
-        opacity: 0,
-        y: 36,
-        duration: 0.9,
-        stagger: 0.14,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '#scene-protagonist',
-          start: 'top 76%',
-          once: true,
-        },
-      });
+      revealScene(
+        '#scene-protagonist .scene-reveal',
+        { opacity: 0, y: 36, duration: 0.85, stagger: 0.12, ease: 'power3.out' },
+        '#scene-protagonist'
+      );
 
       // Scene 3: Horizontal cinema wipe entrance
       gsap.fromTo(
@@ -181,54 +190,32 @@ export function App() {
           ease: 'power2.out',
           scrollTrigger: {
             trigger: '#scene-projects',
-            start: 'top 80%',
+            start: 'top 82%',
             end: 'top 35%',
             scrub: isMobile ? false : 0.6,
           },
         }
       );
 
-      gsap.from('#scene-projects .scene-reveal', {
-        opacity: 0,
-        y: 30,
-        stagger: 0.1,
-        duration: 0.75,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '#scene-projects',
-          start: 'top 74%',
-          once: true,
-        },
-      });
+      revealScene(
+        '#scene-projects .scene-reveal',
+        { opacity: 0, y: 30, stagger: 0.1, duration: 0.75, ease: 'power2.out' },
+        '#scene-projects'
+      );
 
       // Scene 4: Match-cut scale-in reveal
-      gsap.from('#scene-certificates .scene-reveal', {
-        opacity: 0,
-        scale: 0.96,
-        y: 24,
-        stagger: 0.1,
-        duration: 0.8,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '#scene-certificates',
-          start: 'top 75%',
-          once: true,
-        },
-      });
+      revealScene(
+        '#scene-certificates .scene-reveal',
+        { opacity: 0, scale: 0.96, y: 24, stagger: 0.1, duration: 0.8, ease: 'power3.out' },
+        '#scene-certificates'
+      );
 
       // Scene 5: Depth focus pull
-      gsap.from('#scene-toolkit .scene-reveal', {
-        opacity: 0,
-        y: 28,
-        stagger: 0.09,
-        duration: 0.75,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '#scene-toolkit',
-          start: 'top 75%',
-          once: true,
-        },
-      });
+      revealScene(
+        '#scene-toolkit .scene-reveal',
+        { opacity: 0, y: 28, stagger: 0.09, duration: 0.75, ease: 'power2.out' },
+        '#scene-toolkit'
+      );
 
       // Scene 6: Horizontal scrubbed film strip on desktop
       if (!isMobile) {
@@ -252,35 +239,25 @@ export function App() {
       }
 
       // Scene 7: Cross-dissolve review cards
-      gsap.from('#scene-achievements .scene-reveal', {
-        opacity: 0,
-        y: 26,
-        stagger: 0.12,
-        duration: 0.8,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '#scene-achievements',
-          start: 'top 75%',
-          once: true,
-        },
-      });
+      revealScene(
+        '#scene-achievements .scene-reveal',
+        { opacity: 0, y: 26, stagger: 0.12, duration: 0.8, ease: 'power2.out' },
+        '#scene-achievements'
+      );
 
       // Scene 8: Rolling credits rise
-      gsap.from('#scene-credits .scene-reveal', {
-        opacity: 0,
-        y: 40,
-        stagger: 0.14,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '#scene-credits',
-          start: 'top 78%',
-          once: true,
-        },
-      });
+      revealScene(
+        '#scene-credits .scene-reveal',
+        { opacity: 0, y: 36, stagger: 0.12, duration: 0.85, ease: 'power3.out' },
+        '#scene-credits'
+      );
     }, mainRef);
 
-    return () => ctx.revert();
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+    return () => {
+      window.clearTimeout(refreshTimer);
+      ctx.revert();
+    };
   }, [reducedMotion, isMobile]);
 
   // Global keyboard shortcuts & "action" easter egg

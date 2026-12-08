@@ -77,38 +77,40 @@ export const SceneCertificates: React.FC<SceneCertificatesProps> = ({
 
         {/* Featured Plaque: Oracle Certified Professional Java SE 17 Developer */}
         {featuredCert && (
-          <button
-            type="button"
-            onClick={() => {
-              onPlayClick();
-              onOpenCertificate(0);
-            }}
-            data-cursor="Inspect"
-            className="scene-reveal gold-shine group relative mb-6 flex w-full flex-col items-start justify-between gap-6 overflow-hidden rounded-lg border border-amber-projector/55 bg-gradient-to-br from-charcoal via-void to-charcoal p-6 text-left shadow-[0_0_50px_rgba(245,176,65,0.12)] transition hover:border-amber-projector sm:flex-row sm:items-center sm:p-9"
-          >
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-              <LaurelWreath featured />
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-projector/50 bg-amber-projector/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-projector">
-                    <Award className="h-3 w-3" aria-hidden="true" />
-                    <span>{featuredCert.selectionTag}</span>
-                  </span>
-                  <span className="font-mono text-xs text-bone/60">
-                    {featuredCert.issuer} · {featuredCert.year}
-                  </span>
+          <div className="scene-reveal mb-6">
+            <button
+              type="button"
+              onClick={() => {
+                onPlayClick();
+                onOpenCertificate(0);
+              }}
+              data-cursor="Inspect"
+              className="gold-shine group relative flex w-full flex-col items-start justify-between gap-6 overflow-hidden rounded-lg border border-amber-projector/55 bg-gradient-to-br from-charcoal via-void to-charcoal p-6 text-left shadow-[0_0_50px_rgba(245,176,65,0.12)] transition hover:border-amber-projector sm:flex-row sm:items-center sm:p-9"
+            >
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+                <LaurelWreath featured />
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-projector/50 bg-amber-projector/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-projector">
+                      <Award className="h-3 w-3" aria-hidden="true" />
+                      <span>{featuredCert.selectionTag}</span>
+                    </span>
+                    <span className="font-mono text-xs text-bone/60">
+                      {featuredCert.issuer} · {featuredCert.year}
+                    </span>
+                  </div>
+                  <h3 className="mt-2.5 font-display text-2xl font-semibold text-bone transition-colors group-hover:text-amber-projector sm:text-4xl">
+                    {featuredCert.title}
+                  </h3>
                 </div>
-                <h3 className="mt-2.5 font-display text-2xl font-semibold text-bone transition-colors group-hover:text-amber-projector sm:text-4xl">
-                  {featuredCert.title}
-                </h3>
               </div>
-            </div>
 
-            <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-amber-projector/45 bg-void/75 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-amber-projector transition group-hover:bg-amber-projector group-hover:text-void">
-              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>View certificate</span>
-            </span>
-          </button>
+              <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-amber-projector/45 bg-void/75 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-amber-projector transition group-hover:bg-amber-projector group-hover:text-void">
+                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>View certificate</span>
+              </span>
+            </button>
+          </div>
         )}
 
         {/* Supporting Official Selections (NPTEL) */}
@@ -116,36 +118,37 @@ export const SceneCertificates: React.FC<SceneCertificatesProps> = ({
           {otherCerts.map((cert, idx) => {
             const realIndex = idx + 1;
             return (
-              <button
-                key={cert.id}
-                type="button"
-                onClick={() => {
-                  onPlayClick();
-                  onOpenCertificate(realIndex);
-                }}
-                data-cursor="View"
-                className="scene-reveal group relative flex flex-col justify-between overflow-hidden rounded-lg border border-bone/12 bg-void/85 p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-amber-projector/55 hover:shadow-[0_10px_36px_rgba(245,176,65,0.1)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <LaurelWreath />
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-teal-anamorphic">
-                      {cert.issuer} · {cert.year}
-                    </span>
+              <div key={cert.id} className="scene-reveal flex">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onPlayClick();
+                    onOpenCertificate(realIndex);
+                  }}
+                  data-cursor="View"
+                  className="group relative flex w-full flex-col justify-between overflow-hidden rounded-lg border border-bone/12 bg-void/85 p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-amber-projector/55 hover:shadow-[0_10px_36px_rgba(245,176,65,0.1)]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <LaurelWreath />
+                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-teal-anamorphic">
+                        {cert.issuer} · {cert.year}
+                      </span>
+                    </div>
+                    <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.22em] text-bone/45">
+                      {cert.selectionTag}
+                    </p>
+                    <h3 className="mt-2 font-display text-xl font-medium leading-snug text-bone transition-colors group-hover:text-amber-projector sm:text-2xl">
+                      {cert.title}
+                    </h3>
                   </div>
-                  <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.22em] text-bone/45">
-                    {cert.selectionTag}
-                  </p>
-                  <h3 className="mt-2 font-display text-xl font-medium leading-snug text-bone transition-colors group-hover:text-amber-projector sm:text-2xl">
-                    {cert.title}
-                  </h3>
-                </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-bone/10 pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-bone/60 group-hover:text-amber-projector">
-                  <span>Open lightbox</span>
-                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                </div>
-              </button>
+                  <div className="mt-6 flex items-center justify-between border-t border-bone/10 pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-bone/60 group-hover:text-amber-projector">
+                    <span>Open lightbox</span>
+                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  </div>
+                </button>
+              </div>
             );
           })}
         </div>
