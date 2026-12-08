@@ -162,7 +162,7 @@ export const CertificateLightbox: React.FC<CertificateLightboxProps> = ({
                 <p className="mt-2 text-sm leading-relaxed text-bone/70">
                   To display this credential here, place the file at{' '}
                   <code className="rounded bg-void px-1.5 py-0.5 font-mono text-xs text-amber-projector">
-                    public{cert.file}
+                    public/certificates/{cert.file.split('/').pop()}
                   </code>
                   .
                 </p>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://janasakthi-portfolio.vercel.app/sitemap.xml
+Sitemap: https://janasakthi05.github.io/Portfolio/sitemap.xml

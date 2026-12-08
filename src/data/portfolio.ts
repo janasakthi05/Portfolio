@@ -86,7 +86,7 @@ export const ABOUT_CONTENT = {
     "I'm a Computer Science and Design undergraduate seeking an entry-level Software Engineer role where I can turn full-stack engineering, database management, and problem-solving into scalable, efficient, and user-centric software.",
   objectiveVerbatim:
     'Motivated Computer Science and Design undergraduate seeking an entry-level Software Engineer position to apply technical skills in programming, full-stack development, database management, and problem-solving. Eager to contribute to scalable, efficient, and user-centric software solutions.',
-  portraitPath: '/photo.jpg',
+  portraitPath: `${import.meta.env.BASE_URL}photo.jpg`,
   castSheet: [
     { role: 'INSTITUTION', value: 'Kongu Engineering College' },
     { role: 'PROGRAM', value: 'B.E. CSD · 2023 to 2027' },
@@ -258,5 +258,5 @@ export const CONTACT_INFO = {
   phoneHref: 'tel:+918610578201',
   linkedin: 'https://www.linkedin.com/in/janasakthi-p',
   github: 'https://github.com/janasakthi05',
-  resumePath: '/Janasakthi_P_Resume.pdf',
+  resumePath: `${import.meta.env.BASE_URL}Janasakthi_P_Resume.pdf`,
 };

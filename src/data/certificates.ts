@@ -9,13 +9,15 @@ export interface CertificateItem {
   selectionTag: string;
 }
 
+const BASE = import.meta.env.BASE_URL;
+
 export const CERTIFICATES: CertificateItem[] = [
   {
     id: 'oracle-java-se-17',
     title: 'Oracle Certified Professional: Java SE 17 Developer',
     issuer: 'Oracle',
     year: '2026',
-    file: '/certificates/oracle-java-se-17.pdf',
+    file: `${BASE}certificates/oracle-java-se-17.pdf`,
     // TODO: Add official Oracle verification URL when available
     verifyUrl: '',
     featured: true,
@@ -26,7 +28,7 @@ export const CERTIFICATES: CertificateItem[] = [
     title: 'Design & Implementation of Human Computer Interfaces (HCI)',
     issuer: 'NPTEL',
     year: '2024',
-    file: '/certificates/nptel-hci.pdf',
+    file: `${BASE}certificates/nptel-hci.pdf`,
     // TODO: Add NPTEL verification URL if desired
     verifyUrl: '',
     selectionTag: 'OFFICIAL SELECTION · ELITE',
@@ -36,7 +38,7 @@ export const CERTIFICATES: CertificateItem[] = [
     title: 'Introduction to Industry 4.0 & Industrial IoT',
     issuer: 'NPTEL',
     year: '2025',
-    file: '/certificates/nptel-industry-4-iiot.pdf',
+    file: `${BASE}certificates/nptel-industry-4-iiot.pdf`,
     // TODO: Add NPTEL verification URL if desired
     verifyUrl: '',
     selectionTag: 'OFFICIAL SELECTION · ELITE',
@@ -46,7 +48,7 @@ export const CERTIFICATES: CertificateItem[] = [
     title: 'Privacy and Security in Online Social Media',
     issuer: 'NPTEL',
     year: '2025',
-    file: '/certificates/nptel-privacy-security-social-media.pdf',
+    file: `${BASE}certificates/nptel-privacy-security-social-media.pdf`,
     // TODO: Add NPTEL verification URL if desired
     verifyUrl: '',
     selectionTag: 'OFFICIAL SELECTION · ELITE',

@@ -43,13 +43,22 @@ All editable portfolio content lives inside `src/data/`:
 - **Resume PDF:** Place your resume at `public/Janasakthi_P_Resume.pdf`.
 - **Certificate Files:** Place certificate PDFs or images inside `public/certificates/` matching the filenames in `src/data/certificates.ts` (see `public/certificates/README.md` for the exact list). Missing files safely display a friendly fallback message instead of a 404.
 
+## Hosting & Deployment (GitHub Pages)
+
+This repository includes an automated GitHub Actions workflow at `.github/workflows/deploy.yml` that builds with `VITE_BASE_PATH=/Portfolio/` and deploys to **GitHub Pages**:
+
+- **Live URL:** `https://janasakthi05.github.io/Portfolio/`
+- Every push to `main` triggers an automatic build and deployment.
+- In GitHub repository settings, ensure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**.
+
 ## Changing Your Production Domain
 
-When moving to a custom domain, update the URL in:
+When moving to a custom domain or root path, update:
 
-1. `public/robots.txt` (`Sitemap:` URL)
-2. `public/sitemap.xml` (`<loc>` URL)
-3. `index.html` (if you choose to add canonical or absolute `og:url` / `og:image` URLs)
+1. `vite.config.ts` (`base` path, e.g. `'/'` for a custom domain)
+2. `public/robots.txt` (`Sitemap:` URL)
+3. `public/sitemap.xml` (`<loc>` URL)
+4. `index.html` (`canonical`, `og:url`, `og:image`, and `twitter:image` URLs)
 
 ## Keyboard Shortcuts & Easter Egg
 
